@@ -1,0 +1,122 @@
+{
+  "info": {
+    "_postman_id": "401188e9-71c9-4e48-a5cf-6381768baa1f",
+    "name": "intangles-probing-system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "21416400",
+    "_collection_link": "https://go.postman.co/collection/21416400-401188e9-71c9-4e48-a5cf-6381768baa1f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "generator",
+      "item": [
+        {
+          "name": "generate & publish",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{intangles-probing-base}} /api/v1/demo/generate",
+              "host": [
+                "{{intangles-probing-base}} "
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "generate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "preview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{intangles-probing-base}}/api/v1/demo/preview",
+              "host": [
+                "{{intangles-probing-base}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "demo",
+                "preview"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "item": [
+        {
+          "name": "list events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{intangles-probing-base}} /api/v1/probing/events?deviceId=1&lane=REALTIME",
+              "host": [
+                "{{intangles-probing-base}} "
+              ],
+              "path": [
+                "api",
+                "v1",
+                "probing",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "deviceId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "lane",
+                  "value": "REALTIME",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ingest",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"deviceId\": 1,\n    \"vehicleId\": \"SN-001-P\",\n    \"sourceId\": \"GEOTAB\",\n    \"pid\": [\n        \"010C\",\n        \"010D\"\n    ],\n    \"pidValue\": [\n        820,\n        55\n    ],\n    \"eventTimestamp\": \"2026-03-04T12:28:59Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{intangles-probing-base}}/api/v1/events/ingest",
+          "host": [
+            "{{intangles-probing-base}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "events",
+            "ingest"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
