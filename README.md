@@ -2,6 +2,10 @@
 
 A vehicle telemetry ingestion and quality probing backend that classifies device events into REALTIME, GOOD, or BAD lanes using Kafka, Redis, and PostgreSQL.
 
+## Demo
+
+https://github.com/user-attachments/assets/demo.mp4
+
 ## Prerequisites
 
 - Java 17
@@ -55,4 +59,6 @@ make compile     # compile only
 make docker-up   # start Docker containers
 make docker-down # stop Docker containers
 make clean       # clean build artifacts
+make redis-flush # flush all Redis keys (reset device state)
+make db-reset    # truncate qualified_events table and reset sequence
 ```
