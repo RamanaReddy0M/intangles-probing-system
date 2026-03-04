@@ -4,7 +4,7 @@ A vehicle telemetry ingestion and quality probing backend that classifies device
 
 ## Demo
 
-https://github.com/user-attachments/assets/demo.mp4
+[Watch demo video](demo.mp4)
 
 ## Prerequisites
 
