@@ -25,5 +25,8 @@ spring:
       mode: always
       schema-locations: classpath:schema.sql
 
+  jackson:
+    time-zone: UTC
+
 server:
   port: 8080

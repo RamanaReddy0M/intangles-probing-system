@@ -50,7 +50,7 @@ public class ProbingResultsController {
         if (!conditions.isEmpty()) {
             sql.append(" WHERE ").append(String.join(" AND ", conditions));
         }
-        sql.append(" ORDER BY event_timestamp DESC");
+        sql.append(" ORDER BY event_timestamp ASC");
 
         return jdbcTemplate.query(sql.toString(), params.toArray(), new DeviceEventRowMapper());
     }
