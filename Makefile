@@ -1,4 +1,4 @@
-.PHONY: setup run docker-up docker-down clean compile
+.PHONY: setup run docker-up docker-down clean compile redis-flush db-reset
 
 # Install Maven dependencies and start Kafka (Zookeeper + Kafka + Kafka UI)
 setup: docker-up
@@ -23,3 +23,11 @@ clean:
 # Compile only (no run)
 compile:
 	mvn -q compile
+
+# Flush all Redis keys (clears device state)
+redis-flush:
+	docker compose exec redis redis-cli FLUSHALL
+
+# Reset PostgreSQL qualified_events table
+db-reset:
+	docker compose exec postgres psql -U intangles -d intangles -c "TRUNCATE qualified_events RESTART IDENTITY;"
